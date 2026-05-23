@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard 5R</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    color:#333;
+}
+
+/* HEADER */
+
+.header{
+    background:linear-gradient(135deg,#0f4c81,#1f6fb2);
+    color:white;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.header h1{
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+.header p{
+    font-size:18px;
+}
+
+/* HOME MENU */
+
+.home-menu{
+    max-width:1100px;
+    margin:35px auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+    padding:20px;
+}
+
+.menu-card{
+    background:white;
+    border-radius:20px;
+    padding:35px 25px;
+    text-align:center;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    border-top:8px solid #1f6fb2;
+}
+
+.menu-card:hover{
+    transform:translateY(-8px);
+    background:#1f6fb2;
+    color:white;
+}
+
+.menu-card h2{
+    font-size:30px;
+    margin-bottom:15px;
+}
+
+.menu-card p{
+    line-height:1.6;
+}
+
+/* CONTENT */
+
+.page{
+    display:none;
+    max-width:1200px;
+    margin:auto;
+    padding:25px;
+}
+
+.active{
+    display:block;
+}
+
+.back-btn{
+    margin-bottom:25px;
+    padding:12px 24px;
+    border:none;
+    border-radius:12px;
+    background:#1f6fb2;
+    color:white;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.back-btn:hover{
+    background:#0f4c81;
+}
+
+/* 5R */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:18px;
+    padding:22px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    border-top:7px solid #1f6fb2;
+}
+
+.card h2{
+    color:#0f4c81;
+    margin-bottom:10px;
+}
+
+.jp{
+    color:#777;
+    margin-bottom:12px;
+}
+
+.card p{
+    line-height:1.7;
+}
+
+/* AREA */
+
+.area-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:18px;
+}
+
+.area-card{
+    background:white;
+    padding:25px;
+    border-radius:16px;
+    text-align:center;
+    cursor:pointer;
+    font-size:22px;
+    font-weight:bold;
+    color:#0f4c81;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.area-card:hover{
+    background:#1f6fb2;
+    color:white;
+    transform:scale(1.05);
+}
+
+/* POPUP */
+
+.popup{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.popup-content{
+    background:white;
+    width:90%;
+    max-width:450px;
+    border-radius:20px;
+    padding:25px;
+    position:relative;
+}
+
+.close{
+    position:absolute;
+    right:18px;
+    top:10px;
+    font-size:30px;
+    cursor:pointer;
+    color:red;
+}
+
+.popup h2{
+    color:#0f4c81;
+    margin-bottom:15px;
+}
+
+.popup ul{
+    margin-left:20px;
+    line-height:2;
+}
+
+.footer{
+    text-align:center;
+    padding:25px;
+    color:#666;
+}
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+    <h1>APLIKASI 5R</h1>
+    <p>Budaya Kerja dan Zona Tanggung Jawab</p>
+</div>
+
+<!-- HALAMAN UTAMA -->
+
+<div id="home" class="active">
+
+    <div class="home-menu">
+
+        <div class="menu-card" onclick="openPage('page5r')">
+            <h2>5R</h2>
+            <p>
+                Penjelasan budaya Ringkas, Rapi, Resik,
+                Rawat, dan Rajin.
+            </p>
+        </div>
+
+        <div class="menu-card" onclick="openPage('pageZona')">
+            <h2>Zona Tanggung Jawab</h2>
+            <p>
+                Menampilkan area tanggung jawab
+                dan nama penanggung jawab.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- PAGE 5R -->
+
+<div id="page5r" class="page">
+
+    <button class="back-btn" onclick="backHome()">← Kembali</button>
+
+    <div class="grid">
+
+        <div class="card">
+            <h2>1. Ringkas</h2>
+            <div class="jp">(Seiri)</div>
+            <p>
+                Memilah barang yang diperlukan dan tidak diperlukan
+                agar area kerja lebih efektif.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>2. Rapi</h2>
+            <div class="jp">(Seiton)</div>
+            <p>
+                Menata barang sesuai tempatnya agar mudah dicari
+                dan digunakan.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>3. Resik</h2>
+            <div class="jp">(Seiso)</div>
+            <p>
+                Membersihkan area kerja dan peralatan secara rutin.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>4. Rawat</h2>
+            <div class="jp">(Seiketsu)</div>
+            <p>
+                Menjaga kondisi Ringkas, Rapi, dan Resik
+                agar tetap konsisten.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>5. Rajin</h2>
+            <div class="jp">(Shitsuke)</div>
+            <p>
+                Membiasakan disiplin dalam menerapkan budaya 5R.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- PAGE ZONA -->
+
+<div id="pageZona" class="page">
+
+    <button class="back-btn" onclick="backHome()">← Kembali</button>
+
+    <div class="area-grid">
+
+        <div class="area-card" onclick="showArea('A')">Area A</div>
+        <div class="area-card" onclick="showArea('B')">Area B</div>
+        <div class="area-card" onclick="showArea('C')">Area C</div>
+        <div class="area-card" onclick="showArea('D')">Area D</div>
+        <div class="area-card" onclick="showArea('E')">Area E</div>
+        <div class="area-card" onclick="showArea('F')">Area F</div>
+        <div class="area-card" onclick="showArea('G')">Area G</div>
+        <div class="area-card" onclick="showArea('H')">Area H</div>
+        <div class="area-card" onclick="showArea('I')">Area I</div>
+        <div class="area-card" onclick="showArea('J')">Area J</div>
+        <div class="area-card" onclick="showArea('K')">Area K</div>
+        <div class="area-card" onclick="showArea('L')">Area L</div>
+        <div class="area-card" onclick="showArea('M')">Area M</div>
+        <div class="area-card" onclick="showArea('N')">Area N</div>
+        <div class="area-card" onclick="showArea('O')">Area O</div>
+        <div class="area-card" onclick="showArea('P')">Area P</div>
+        <div class="area-card" onclick="showArea('AQ')">Area AQ</div>
+        <div class="area-card" onclick="showArea('AR')">Area AR</div>
+        <div class="area-card" onclick="showArea('GEDUNG5')">Gedung 5</div>
+
+    </div>
+
+</div>
+
+<!-- POPUP -->
+
+<div class="popup" id="popup">
+
+    <div class="popup-content">
+
+        <span class="close" onclick="closePopup()">&times;</span>
+
+        <h2 id="judulArea">Area</h2>
+
+        <ul id="listNama"></ul>
+
+    </div>
+
+</div>
+
+<div class="footer">
+    © 2026 Sistem 5R Warehouse
+</div>
+
+<script>
+
+function openPage(pageId){
+
+    document.getElementById('home').style.display = 'none';
+
+    let pages = document.querySelectorAll('.page');
+
+    pages.forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
+}
+
+function backHome(){
+
+    document.getElementById('home').style.display = 'block';
+
+    let pages = document.querySelectorAll('.page');
+
+    pages.forEach(page => {
+        page.classList.remove('active');
+    });
+}
+
+const dataArea = {
+
+    A: ['Andi', 'Budi', 'Cahyo'],
+    B: ['Dedi', 'Eko', 'Fajar'],
+    C: ['Galih', 'Hendra', 'Ivan'],
+    D: ['Joko', 'Kevin', 'Lukman'],
+    E: ['Maman', 'Nanda', 'Oki'],
+    F: ['Putra', 'Qori', 'Rizki'],
+    G: ['Sandi', 'Tono', 'Ujang'],
+    H: ['Vino', 'Wahyu', 'Yoga'],
+    I: ['Zaki', 'Andra', 'Bagas'],
+    J: ['Candra', 'Dian', 'Erwin'],
+    K: ['Farhan', 'Gilang', 'Hafiz'],
+    L: ['Iqbal', 'Jefri', 'Kiki'],
+    M: ['Lutfi', 'Maulana', 'Niko'],
+    N: ['Oman', 'Prasetyo', 'Rama'],
+    O: ['Surya', 'Teguh', 'Udin'],
+    P: ['Vicky', 'Wawan', 'Yusuf'],
+
+    AQ: ['Nama AQ 1', 'Nama AQ 2', 'Nama AQ 3'],
+    AR: ['Nama AR 1', 'Nama AR 2', 'Nama AR 3'],
+
+    GEDUNG5: [
+        'Nama Gedung 5 - 1',
+        'Nama Gedung 5 - 2',
+        'Nama Gedung 5 - 3'
+    ]
+
+};
+
+function showArea(area){
+
+    document.getElementById('popup').style.display = 'flex';
+
+    if(area === 'GEDUNG5'){
+        document.getElementById('judulArea').innerText = 'Penanggung Jawab Gedung 5';
+    }else{
+        document.getElementById('judulArea').innerText = 'Penanggung Jawab Area ' + area;
+    }
+
+    let list = document.getElementById('listNama');
+
+    list.innerHTML = '';
+
+    dataArea[area].forEach(nama => {
+        list.innerHTML += `<li>${nama}</li>`;
+    });
+}
+
+function closePopup(){
+    document.getElementById('popup').style.display = 'none';
+}
+
+</script>
+
+</body>
+</html>
