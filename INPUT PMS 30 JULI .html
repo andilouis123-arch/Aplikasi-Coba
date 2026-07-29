@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pallet Management System</title>
+
+<style>
+:root{
+    --navy-deep:#0B2545;
+    --navy:#13315C;
+    --steel:#1B4F8C;
+    --amber:#F5A623;
+    --amber-dark:#D98C0F;
+    --bg:#EEF3F9;
+    --card-bg:#FFFFFF;
+    --text-dark:#13233B;
+    --text-muted:#5C7091;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',Roboto,sans-serif;
+}
+
+body{
+    background:
+        radial-gradient(circle at 20% 0%, rgba(27,79,140,0.10), transparent 40%),
+        radial-gradient(circle at 100% 20%, rgba(245,166,35,0.08), transparent 35%),
+        var(--bg);
+    color:var(--text-dark);
+    min-height:100vh;
+}
+
+header{
+    position:relative;
+    background:linear-gradient(135deg,var(--navy-deep),var(--steel) 70%);
+    color:#fff;
+    padding:36px 20px 40px;
+    text-align:center;
+    overflow:hidden;
+    box-shadow:0 6px 20px rgba(11,37,69,.25);
+}
+
+header::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        repeating-linear-gradient(135deg, rgba(255,255,255,0.045) 0 10px, transparent 10px 20px);
+    pointer-events:none;
+}
+
+.logo{
+    width:auto;
+    height:80px;
+    max-width:220px;
+    background:#fff;
+    border-radius:14px;
+    padding:8px 14px;
+    object-fit:contain;
+    object-position:center;
+    margin-bottom:14px;
+    box-shadow:0 4px 14px rgba(0,0,0,.25);
+    border:1px solid rgba(255,255,255,.6);
+    position:relative;
+    z-index:1;
+}
+
+header h1{
+    font-size:28px;
+    letter-spacing:1.5px;
+    font-weight:700;
+    position:relative;
+    z-index:1;
+}
+
+header p{
+    margin-top:8px;
+    font-size:15px;
+    color:#CFE0F5;
+    letter-spacing:.3px;
+    position:relative;
+    z-index:1;
+}
+
+.status-strip{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-top:16px;
+    padding:6px 16px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:999px;
+    font-size:12.5px;
+    color:#EAF2FF;
+    position:relative;
+    z-index:1;
+}
+
+.status-dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#4ADE80;
+    box-shadow:0 0 0 3px rgba(74,222,128,.25);
+}
+
+.container{
+    width:92%;
+    max-width:640px;
+    margin:-18px auto 30px;
+    position:relative;
+    z-index:2;
+}
+
+.section-label{
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    color:var(--text-muted);
+    margin:22px 4px 10px;
+    text-transform:uppercase;
+}
+
+.card{
+    background:var(--card-bg);
+    border-radius:16px;
+    margin-bottom:16px;
+    overflow:hidden;
+    box-shadow:0 4px 14px rgba(19,49,92,.10);
+    border:1px solid #E2EBF5;
+    transition:box-shadow .25s ease, transform .25s ease;
+}
+
+.card:hover{
+    box-shadow:0 8px 22px rgba(19,49,92,.16);
+}
+
+.card-title{
+    background:linear-gradient(135deg,var(--navy),var(--steel));
+    color:#fff;
+    padding:18px 20px;
+    font-size:17px;
+    font-weight:600;
+    letter-spacing:.3px;
+    cursor:pointer;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    user-select:none;
+    transition:background .25s ease;
+}
+
+.card-title .label{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.card-title .icon-box{
+    width:32px;
+    height:32px;
+    border-radius:99px;
+    background:rgba(255,255,255,.15);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:16px;
+}
+
+.card-title:hover{
+    background:linear-gradient(135deg,#0D2A4E,var(--navy));
+}
+
+.card-title span{
+    font-size:13px;
+    opacity:.85;
+}
+
+.menu{
+    max-height:0;
+    overflow:hidden;
+    background:#F6FAFF;
+    transition:max-height .35s ease, padding .35s ease;
+    padding:0 16px;
+}
+
+.menu.open{
+    max-height:1200px;
+    padding:14px 16px;
+}
+
+/* ==== Pallet type level ==== */
+.pallet-type-block{
+    margin:8px 0;
+}
+
+.pallet-type-btn{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    width:100%;
+    text-align:left;
+    background:#fff;
+    color:var(--navy);
+    padding:14px 16px;
+    border-radius:11px;
+    font-size:15.5px;
+    font-family:inherit;
+    font-weight:600;
+    border:1px solid #DCE7F5;
+    cursor:pointer;
+    transition:.2s ease;
+}
+
+.pallet-type-btn .pt-label{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.pallet-type-btn:hover,
+.pallet-type-btn.active{
+    background:var(--steel);
+    color:#fff;
+    border-color:var(--steel);
+}
+
+.pallet-type-btn .chevron{
+    font-size:11px;
+    transition:transform .25s ease;
+    opacity:.75;
+}
+
+.pallet-type-btn.active .chevron{
+    transform:rotate(180deg);
+}
+
+.pallet-menu{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .3s ease, padding .3s ease, margin .3s ease;
+    padding:0 4px;
+    margin:0 2px;
+    border-left:2px solid #DCE7F5;
+}
+
+.pallet-menu.open{
+    max-height:600px;
+    padding:10px 4px 4px 12px;
+    margin:6px 2px 4px;
+}
+
+.action-block{
+    margin:8px 0;
+}
+
+.action-btn{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width:100%;
+    text-align:left;
+    text-decoration:none;
+    background:#fff;
+    color:var(--navy);
+    padding:12px 16px;
+    border-radius:11px;
+    font-size:14.5px;
+    font-family:inherit;
+    font-weight:600;
+    border:1px solid #DCE7F5;
+    cursor:pointer;
+    transition:.2s ease;
+}
+
+.action-btn:hover{
+    background:var(--amber);
+    color:#fff;
+    border-color:var(--amber-dark);
+    transform:translateX(3px);
+}
+
+.qty-form{
+    max-height:0;
+    overflow:hidden;
+    display:flex;
+    gap:8px;
+    transition:max-height .3s ease, margin .3s ease;
+    margin:0 2px;
+}
+
+.qty-form.open{
+    max-height:70px;
+    margin:8px 2px 4px;
+}
+
+.qty-form input{
+    flex:1;
+    padding:12px 14px;
+    border-radius:10px;
+    border:1px solid #CBDBEE;
+    font-size:15px;
+    color:var(--text-dark);
+    background:#fff;
+    outline:none;
+}
+
+.qty-form input:focus{
+    border-color:var(--steel);
+    box-shadow:0 0 0 3px rgba(27,79,140,.12);
+}
+
+.submit-btn{
+    padding:12px 18px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(135deg,var(--amber-dark),var(--amber));
+    color:#fff;
+    font-weight:700;
+    font-size:14.5px;
+    cursor:pointer;
+    transition:filter .2s ease;
+    white-space:nowrap;
+}
+
+.submit-btn:hover{
+    filter:brightness(1.07);
+}
+
+footer{
+    text-align:center;
+    color:var(--text-muted);
+    font-size:12.5px;
+    padding:22px 20px 30px;
+}
+
+/* ==== Toast Notification ==== */
+.toast-wrap{
+    position:fixed;
+    top:18px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:9999;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    width:92%;
+    max-width:420px;
+    pointer-events:none;
+}
+
+.toast{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    width:100%;
+    background:#fff;
+    border-radius:14px;
+    padding:14px 16px;
+    box-shadow:0 10px 30px rgba(11,37,69,.22), 0 2px 8px rgba(11,37,69,.12);
+    border:1px solid #E2EBF5;
+    border-left:4px solid var(--steel);
+    opacity:0;
+    transform:translateY(-16px) scale(.97);
+    transition:opacity .32s cubic-bezier(.22,1,.36,1), transform .32s cubic-bezier(.22,1,.36,1);
+    pointer-events:auto;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translateY(0) scale(1);
+}
+
+.toast.hide{
+    opacity:0;
+    transform:translateY(-10px) scale(.97);
+}
+
+.toast.success{
+    border-left-color:#2FAE60;
+}
+
+.toast.error{
+    border-left-color:#D64545;
+}
+
+.toast .toast-icon{
+    flex:0 0 auto;
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:15px;
+    color:#fff;
+    background:linear-gradient(135deg,var(--steel),var(--navy));
+}
+
+.toast.success .toast-icon{
+    background:linear-gradient(135deg,#2FAE60,#1E8C4B);
+}
+
+.toast.error .toast-icon{
+    background:linear-gradient(135deg,#E15757,#C13B3B);
+}
+
+.toast .toast-body{
+    flex:1;
+    min-width:0;
+}
+
+.toast .toast-title{
+    font-size:14px;
+    font-weight:700;
+    color:var(--text-dark);
+    margin-bottom:2px;
+}
+
+.toast .toast-msg{
+    font-size:12.5px;
+    color:var(--text-muted);
+    line-height:1.4;
+}
+
+.toast .toast-close{
+    flex:0 0 auto;
+    background:none;
+    border:none;
+    color:var(--text-muted);
+    font-size:16px;
+    line-height:1;
+    cursor:pointer;
+    padding:2px;
+    opacity:.6;
+    transition:opacity .2s ease;
+}
+
+.toast .toast-close:hover{
+    opacity:1;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<img class="logo"
+src="https://i.supaimg.com/2c2fe634-0778-4567-93bf-17d826ecd3d2/4b28b01d-7180-4bb4-bfab-8a3903af26a8.png">
+
+<h1>PALLET MANAGEMENT SYSTEM</h1>
+
+<p>Monitoring Pallet In & Out Secara Real-Time</p>
+
+<div class="status-strip">
+<span class="status-dot"></span>
+Sistem Aktif
+</div>
+
+</header>
+
+<div class="container">
+
+<div class="section-label">Pilih Area</div>
+
+<div class="card">
+<div class="card-title" onclick="toggle('j3', this)">
+<span class="label"><span class="icon-box">🏭</span> AREA J3</span>
+<span>▼</span>
+</div>
+<div class="menu" id="j3"></div>
+</div>
+
+<div class="card">
+<div class="card-title" onclick="toggle('j6', this)">
+<span class="label"><span class="icon-box">🏭</span> AREA J6</span>
+<span>▼</span>
+</div>
+<div class="menu" id="j6"></div>
+</div>
+
+</div>
+
+<footer>
+
+© 2026 Pallet Tracking System
+
+</footer>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+
+var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwQhSV3RLIgNzorZNXWTMabqjRUJrjKJGCk4UMalZjVFvnxT40bz895qKTZJ3lr_Uri4A/exec";
+
+// id dipakai untuk uid elemen, label harus PERSIS sama dengan key PALLET_COLUMN_MAP di Apps Script
+var PALLET_TYPES = [
+    { id:"biru",      icon:"🟦", label:"Pallet Biru Kayu JPS/PTI" },
+    { id:"grey",      icon:"⬜", label:"Pallet Plastik Grey" },
+    { id:"hitam",     icon:"⬛", label:"Pallet Plastik Hitam" },
+    { id:"dedicated", icon:"🟫", label:"Pallet Kayu Dedicated" },
+    { id:"oneway",    icon:"🔄", label:"Pallet plastik one way" }
+];
+
+var AREAS = ["j3","j6"];
+
+// ---- Build pallet-type menus for each area on load ----
+function buildAreaMenu(areaCode){
+
+let container = document.getElementById(areaCode);
+let html = "";
+
+PALLET_TYPES.forEach(function(pt){
+
+let uid = areaCode + "_" + pt.id;
+
+html += `
+<div class="pallet-type-block">
+    <button class="pallet-type-btn" id="${uid}_btn" onclick="togglePalletMenu('${uid}', this)">
+        <span class="pt-label">${pt.icon} ${pt.label}</span>
+        <span class="chevron">▼</span>
+    </button>
+
+    <div class="pallet-menu" id="${uid}">
+        <div class="action-block">
+            <button class="action-btn" onclick="toggleQty('${uid}_in')">📥 Pallet In</button>
+            <div class="qty-form" id="${uid}_in">
+                <input type="number" id="${uid}_in_input" placeholder="Jumlah pallet" min="1">
+                <button class="submit-btn" onclick="submitQty('${uid}_in','${areaCode.toUpperCase()}','${pt.label}','in')">Input</button>
+            </div>
+        </div>
+        <div class="action-block">
+            <button class="action-btn" onclick="toggleQty('${uid}_out')">📤 Pallet Out</button>
+            <div class="qty-form" id="${uid}_out">
+                <input type="number" id="${uid}_out_input" placeholder="Jumlah pallet" min="1">
+                <button class="submit-btn" onclick="submitQty('${uid}_out','${areaCode.toUpperCase()}','${pt.label}','out')">Input</button>
+            </div>
+        </div>
+    </div>
+</div>`;
+
+});
+
+container.innerHTML = html;
+
+}
+
+AREAS.forEach(buildAreaMenu);
+
+// ---- Level 1: toggle Area menu (J3 / J6) ----
+function toggle(id, el){
+
+let menus=document.querySelectorAll(".menu");
+let titles=document.querySelectorAll(".card-title");
+
+menus.forEach(function(menu){
+if(menu.id!=id){
+menu.classList.remove("open");
+closeAllPalletMenus(menu);
+}
+});
+
+titles.forEach(function(title){
+if(title!=el){
+title.classList.remove("active");
+}
+});
+
+let x=document.getElementById(id);
+
+if(x.classList.contains("open")){
+x.classList.remove("open");
+el.classList.remove("active");
+closeAllPalletMenus(x);
+}else{
+x.classList.add("open");
+el.classList.add("active");
+}
+
+}
+
+function closeAllPalletMenus(scopeEl){
+
+scopeEl.querySelectorAll(".pallet-menu").forEach(function(pm){
+pm.classList.remove("open");
+});
+
+scopeEl.querySelectorAll(".pallet-type-btn").forEach(function(btn){
+btn.classList.remove("active");
+});
+
+scopeEl.querySelectorAll(".qty-form").forEach(function(qf){
+qf.classList.remove("open");
+});
+
+}
+
+// ---- Level 2: toggle Pallet Type menu ----
+function togglePalletMenu(id, el){
+
+let parentArea = el.closest(".menu");
+
+let pallets=parentArea.querySelectorAll(".pallet-menu");
+let btns=parentArea.querySelectorAll(".pallet-type-btn");
+
+pallets.forEach(function(pm){
+if(pm.id!=id){
+pm.classList.remove("open");
+}
+});
+
+btns.forEach(function(btn){
+if(btn!=el){
+btn.classList.remove("active");
+}
+});
+
+let x=document.getElementById(id);
+
+if(x.classList.contains("open")){
+x.classList.remove("open");
+el.classList.remove("active");
+}else{
+x.classList.add("open");
+el.classList.add("active");
+}
+
+}
+
+// ---- Level 3: toggle qty input form (In / Out) ----
+function toggleQty(id){
+
+let forms=document.querySelectorAll(".qty-form");
+
+forms.forEach(function(form){
+if(form.id!=id){
+form.classList.remove("open");
+}
+});
+
+let x=document.getElementById(id);
+
+x.classList.toggle("open");
+
+if(x.classList.contains("open")){
+document.getElementById(id+"_input").focus();
+}
+
+}
+
+// ---- Elegant Toast Notification ----
+function showToast(type, title, msg, duration){
+
+duration = duration || 3800;
+
+let wrap = document.getElementById("toastWrap");
+
+let toast = document.createElement("div");
+toast.className = "toast " + type;
+
+let icon = type === "success" ? "✓" : (type === "error" ? "!" : "ℹ");
+
+toast.innerHTML = `
+    <div class="toast-icon">${icon}</div>
+    <div class="toast-body">
+        <div class="toast-title">${title}</div>
+        <div class="toast-msg">${msg}</div>
+    </div>
+    <button class="toast-close" onclick="dismissToast(this.parentElement)">✕</button>
+`;
+
+wrap.appendChild(toast);
+
+requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+        toast.classList.add("show");
+    });
+});
+
+let timer = setTimeout(function(){
+    dismissToast(toast);
+}, duration);
+
+toast._timer = timer;
+
+}
+
+function dismissToast(toast){
+
+if(!toast || !toast.parentElement) return;
+
+clearTimeout(toast._timer);
+toast.classList.remove("show");
+toast.classList.add("hide");
+
+setTimeout(function(){
+    if(toast.parentElement) toast.parentElement.removeChild(toast);
+}, 320);
+
+}
+
+// ---- Submit to Google Apps Script ----
+function submitQty(id, area, jenisPallet, type){
+
+let input=document.getElementById(id+"_input");
+let jumlah=input.value;
+let btn=input.nextElementSibling;
+
+if(!jumlah || jumlah<=0){
+showToast("error", "Jumlah belum diisi", "Masukkan jumlah pallet terlebih dahulu.");
+return;
+}
+
+let originalText=btn.textContent;
+btn.textContent="Mengirim...";
+btn.disabled=true;
+
+fetch(SCRIPT_URL, {
+
+method:"POST",
+mode:"no-cors",
+headers:{ "Content-Type":"text/plain;charset=utf-8" },
+body:JSON.stringify({ area:area, jenisPallet:jenisPallet, type:type, jumlah:jumlah })
+
+}).then(function(){
+
+let label = type=="in" ? "Pallet In" : "Pallet Out";
+showToast("success", "Berhasil dikirim", label+" Area "+area+" · "+jenisPallet+" · "+jumlah+" pallet.");
+
+input.value="";
+document.getElementById(id).classList.remove("open");
+
+}).catch(function(err){
+
+showToast("error", "Gagal mengirim", "Cek koneksi internet atau SCRIPT_URL, lalu coba lagi.");
+
+}).finally(function(){
+
+btn.textContent=originalText;
+btn.disabled=false;
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
